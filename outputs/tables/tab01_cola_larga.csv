@@ -1,0 +1,8 @@
+metricas,valores
+peliculas_con_ratings,23350.0
+pct_ratings_top_10pct_peliculas,79.03
+pct_ratings_top_1pct_peliculas,28.21
+mediana_calificaciones_por_pelicula,112.0
+media_calificaciones_por_pelicula,1358.57
+peliculas_con_20_o_menos_ratings,503.0
+gini_popularidad,0.8553

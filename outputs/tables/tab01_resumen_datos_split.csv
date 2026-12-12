@@ -1,0 +1,5 @@
+particion,filas,usuarios,peliculas,rating_medio,positivos_rating_ge_4_pct,densidad_pct,usuarios_nuevos_vs_entrenamiento,peliculas_nuevas_vs_entrenamiento,usuarios_con_historial,pares_con_ambos_conocidos_pct,pares_sin_historial_pct,fecha_min,fecha_max
+train,25378087,169848,20952,3.5344,49.96,0.71314,0,0,169848,100.0,0.0,1995-01-09T11:46:44,2018-09-01T19:38:56
+train_sub,20302469,142404,17769,3.5276,50.02,0.80235,0,0,142404,100.0,0.0,1995-01-09T11:46:44,2015-10-22T15:32:23
+val,5075618,33340,20685,3.5614,49.72,0.73598,27444,3183,5896,10.765,89.235,2015-10-22T15:32:29,2018-09-01T19:38:56
+test,6344522,38719,23136,3.589,50.25,0.70825,30915,2398,7804,11.97,88.03,2018-09-01T19:39:00,2023-10-13T02:29:07
