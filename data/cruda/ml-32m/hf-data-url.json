@@ -1,0 +1,8 @@
+{
+    "links.csv": "https://huggingface.co/datasets/abelwatt/MovieLens/resolve/main/links.csv",
+    "ratings.csv": "https://huggingface.co/datasets/abelwatt/MovieLens/resolve/main/ratings.csv",
+    "movies.csv" : "https://huggingface.co/datasets/abelwatt/MovieLens/resolve/main/movies.csv",
+    "tags.csv": "https://huggingface.co/datasets/abelwatt/MovieLens/resolve/main/tags.csv"
+}
+
+

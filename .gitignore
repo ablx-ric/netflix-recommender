@@ -10,5 +10,7 @@ wheels/
 .venv
 
 # para no subir data pesada a la repo
-data/cruda/*
-!data/cruda/hf-data-url.json
+data/cruda/ml-32m/links.csv
+data/cruda/ml-32m/movies.csv
+data/cruda/ml-32m/ratings.csv
+data/cruda/ml-32m/tags.csv
