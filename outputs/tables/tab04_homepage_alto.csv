@@ -1,0 +1,41 @@
+perfil,userId,franja_horaria,orden_fila,fila,rank,movieId,title,genres,anio,score,motivo
+alto,17772,manana,1,Mejores selecciones,1,750,Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb (1964),Comedy|War,1964,0.8105666,Recomendador principal (franja: manana)
+alto,17772,manana,1,Mejores selecciones,2,1252,Chinatown (1974),Crime|Film-Noir|Mystery|Thriller,1974,0.79273343,Recomendador principal (franja: manana)
+alto,17772,manana,1,Mejores selecciones,3,1206,"Clockwork Orange, A (1971)",Crime|Drama|Sci-Fi|Thriller,1971,0.71131873,Recomendador principal (franja: manana)
+alto,17772,manana,1,Mejores selecciones,4,1221,"Godfather: Part II, The (1974)",Crime|Drama,1974,0.68121666,Recomendador principal (franja: manana)
+alto,17772,manana,1,Mejores selecciones,5,296,Pulp Fiction (1994),Comedy|Crime|Drama|Thriller,1994,0.66864175,Recomendador principal (franja: manana)
+alto,17772,manana,1,Mejores selecciones,6,79132,Inception (2010),Action|Crime|Drama|Mystery|Sci-Fi|Thriller|IMAX,2010,0.6407439,Recomendador principal (franja: manana)
+alto,17772,manana,1,Mejores selecciones,7,1199,Brazil (1985),Fantasy|Sci-Fi,1985,0.63113934,Recomendador principal (franja: manana)
+alto,17772,manana,1,Mejores selecciones,8,318,"Shawshank Redemption, The (1994)",Crime|Drama,1994,0.6033749,Recomendador principal (franja: manana)
+alto,17772,manana,1,Mejores selecciones,9,1212,"Third Man, The (1949)",Film-Noir|Mystery|Thriller,1949,0.60062957,Recomendador principal (franja: manana)
+alto,17772,manana,1,Mejores selecciones,10,50,"Usual Suspects, The (1995)",Crime|Mystery|Thriller,1995,0.600547,Recomendador principal (franja: manana)
+alto,17772,manana,2,Su género favorito (Drama),1,7361,Eternal Sunshine of the Spotless Mind (2004),Drama|Romance|Sci-Fi,2004,0.57975703,Afinidad histórica en género Drama
+alto,17772,manana,2,Su género favorito (Drama),2,1203,12 Angry Men (1957),Drama,1957,0.5224975,Afinidad histórica en género Drama
+alto,17772,manana,2,Su género favorito (Drama),3,3996,"Crouching Tiger, Hidden Dragon (Wo hu cang long) (2000)",Action|Drama|Romance,2000,0.513964,Afinidad histórica en género Drama
+alto,17772,manana,2,Su género favorito (Drama),4,4979,"Royal Tenenbaums, The (2001)",Comedy|Drama,2001,0.51385355,Afinidad histórica en género Drama
+alto,17772,manana,2,Su género favorito (Drama),5,1207,To Kill a Mockingbird (1962),Drama,1962,0.513326,Afinidad histórica en género Drama
+alto,17772,manana,2,Su género favorito (Drama),6,6711,Lost in Translation (2003),Comedy|Drama|Romance,2003,0.5013987,Afinidad histórica en género Drama
+alto,17772,manana,2,Su género favorito (Drama),7,1263,"Deer Hunter, The (1978)",Drama|War,1978,0.49970615,Afinidad histórica en género Drama
+alto,17772,manana,2,Su género favorito (Drama),8,6016,City of God (Cidade de Deus) (2002),Action|Adventure|Crime|Drama|Thriller,2002,0.4841881,Afinidad histórica en género Drama
+alto,17772,manana,2,Su género favorito (Drama),9,3435,Double Indemnity (1944),Crime|Drama|Film-Noir,1944,0.47739393,Afinidad histórica en género Drama
+alto,17772,manana,2,Su género favorito (Drama),10,4848,Mulholland Drive (2001),Crime|Drama|Film-Noir|Mystery|Thriller,2001,0.4574329,Afinidad histórica en género Drama
+alto,17772,manana,3,Novedades,1,122912,Avengers: Infinity War - Part I (2018),Action|Adventure|Sci-Fi,2018,458.02228,Estrenos más recientes en train con respaldo
+alto,17772,manana,3,Novedades,2,187593,Deadpool 2 (2018),Action|Comedy|Sci-Fi,2018,366.01392,Estrenos más recientes en train con respaldo
+alto,17772,manana,3,Novedades,3,187541,Incredibles 2 (2018),Action|Adventure|Animation|Children,2018,201.00677,Estrenos más recientes en train con respaldo
+alto,17772,manana,3,Novedades,4,189333,Mission: Impossible - Fallout (2018),Action|Adventure|Thriller,2018,173.0028,Estrenos más recientes en train con respaldo
+alto,17772,manana,3,Novedades,5,183897,Isle of Dogs (2018),Animation|Comedy,2018,162.00757,Estrenos más recientes en train con respaldo
+alto,17772,manana,3,Novedades,6,185029,A Quiet Place (2018),Drama|Horror|Thriller,2018,127.00822,Estrenos más recientes en train con respaldo
+alto,17772,manana,3,Novedades,7,188301,Ant-Man and the Wasp (2018),Action|Adventure|Comedy|Fantasy|Sci-Fi,2018,109.00327,Estrenos más recientes en train con respaldo
+alto,17772,manana,3,Novedades,8,182715,Annihilation (2018),Adventure|Mystery|Sci-Fi|Thriller,2018,86.00941,Estrenos más recientes en train con respaldo
+alto,17772,manana,3,Novedades,9,189203,Upgrade (2018),Action|Comedy|Horror|Sci-Fi|Thriller,2018,83.001335,Estrenos más recientes en train con respaldo
+alto,17772,manana,3,Novedades,10,183611,Game Night (2018),Action|Comedy|Crime|Horror,2018,64.0052,Estrenos más recientes en train con respaldo
+alto,17772,manana,4,Populares,1,2571,"Matrix, The (1999)",Action|Sci-Fi|Thriller,1999,374.87228,Popularidad en train
+alto,17772,manana,4,Populares,2,58559,"Dark Knight, The (2008)",Action|Crime|Drama|IMAX,2008,325.4723,Popularidad en train
+alto,17772,manana,4,Populares,3,7153,"Lord of the Rings: The Return of the King, The (2003)",Action|Adventure|Drama|Fantasy,2003,315.59784,Popularidad en train
+alto,17772,manana,4,Populares,4,5952,"Lord of the Rings: The Two Towers, The (2002)",Adventure|Fantasy,2002,303.6049,Popularidad en train
+alto,17772,manana,4,Populares,5,109487,Interstellar (2014),Sci-Fi|IMAX,2014,288.23584,Popularidad en train
+alto,17772,manana,4,Populares,6,176371,Blade Runner 2049 (2017),Sci-Fi,2017,268.03986,Popularidad en train
+alto,17772,manana,4,Populares,7,177765,Coco (2017),Adventure|Animation|Children,2017,253.02452,Popularidad en train
+alto,17772,manana,4,Populares,8,122916,Thor: Ragnarok (2017),Action|Adventure|Sci-Fi,2017,251.03354,Popularidad en train
+alto,17772,manana,4,Populares,9,68954,Up (2009),Adventure|Animation|Children|Drama,2009,247.28146,Popularidad en train
+alto,17772,manana,4,Populares,10,134130,The Martian (2015),Adventure|Drama|Sci-Fi,2015,241.16585,Popularidad en train
