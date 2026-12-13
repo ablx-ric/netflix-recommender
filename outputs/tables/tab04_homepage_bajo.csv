@@ -1,0 +1,41 @@
+perfil,userId,franja_horaria,orden_fila,fila,rank,movieId,title,genres,anio,score,motivo
+bajo,131763,tarde,1,Populares,1,122912,Avengers: Infinity War - Part I (2018),Action|Adventure|Sci-Fi,2018,458.02228,Popularidad en train
+bajo,131763,tarde,1,Populares,2,318,"Shawshank Redemption, The (1994)",Crime|Drama,1994,380.98795,Popularidad en train
+bajo,131763,tarde,1,Populares,3,187593,Deadpool 2 (2018),Action|Comedy|Sci-Fi,2018,366.01392,Popularidad en train
+bajo,131763,tarde,1,Populares,4,79132,Inception (2010),Action|Crime|Drama|Mystery|Sci-Fi|Thriller|IMAX,2010,364.4287,Popularidad en train
+bajo,131763,tarde,1,Populares,5,58559,"Dark Knight, The (2008)",Action|Crime|Drama|IMAX,2008,325.4723,Popularidad en train
+bajo,131763,tarde,1,Populares,6,7153,"Lord of the Rings: The Return of the King, The (2003)",Action|Adventure|Drama|Fantasy,2003,315.59784,Popularidad en train
+bajo,131763,tarde,1,Populares,7,4993,"Lord of the Rings: The Fellowship of the Ring, The (2001)",Adventure|Fantasy,2001,309.66058,Popularidad en train
+bajo,131763,tarde,1,Populares,8,5952,"Lord of the Rings: The Two Towers, The (2002)",Adventure|Fantasy,2002,303.6049,Popularidad en train
+bajo,131763,tarde,1,Populares,9,109487,Interstellar (2014),Sci-Fi|IMAX,2014,288.23584,Popularidad en train
+bajo,131763,tarde,1,Populares,10,296,Pulp Fiction (1994),Comedy|Crime|Drama|Thriller,1994,278.97678,Popularidad en train
+bajo,131763,tarde,2,Novedades,1,187541,Incredibles 2 (2018),Action|Adventure|Animation|Children,2018,201.00677,Estrenos más recientes en train con respaldo
+bajo,131763,tarde,2,Novedades,2,189333,Mission: Impossible - Fallout (2018),Action|Adventure|Thriller,2018,173.0028,Estrenos más recientes en train con respaldo
+bajo,131763,tarde,2,Novedades,3,183897,Isle of Dogs (2018),Animation|Comedy,2018,162.00757,Estrenos más recientes en train con respaldo
+bajo,131763,tarde,2,Novedades,4,185029,A Quiet Place (2018),Drama|Horror|Thriller,2018,127.00822,Estrenos más recientes en train con respaldo
+bajo,131763,tarde,2,Novedades,5,188301,Ant-Man and the Wasp (2018),Action|Adventure|Comedy|Fantasy|Sci-Fi,2018,109.00327,Estrenos más recientes en train con respaldo
+bajo,131763,tarde,2,Novedades,6,182715,Annihilation (2018),Adventure|Mystery|Sci-Fi|Thriller,2018,86.00941,Estrenos más recientes en train con respaldo
+bajo,131763,tarde,2,Novedades,7,189203,Upgrade (2018),Action|Comedy|Horror|Sci-Fi|Thriller,2018,83.001335,Estrenos más recientes en train con respaldo
+bajo,131763,tarde,2,Novedades,8,183611,Game Night (2018),Action|Comedy|Crime|Horror,2018,64.0052,Estrenos más recientes en train con respaldo
+bajo,131763,tarde,2,Novedades,9,183869,Hereditary (2018),(no genres listed),2018,57.001865,Estrenos más recientes en train con respaldo
+bajo,131763,tarde,2,Novedades,10,189363,Ocean's 8 (2018),Action|Comedy|Crime|Thriller,2018,55.002193,Estrenos más recientes en train con respaldo
+bajo,131763,tarde,3,Mejores selecciones,1,4226,Memento (2000),Mystery|Thriller,2000,0.90628016,Recomendador principal (franja: tarde)
+bajo,131763,tarde,3,Mejores selecciones,2,527,Schindler's List (1993),Drama|War,1993,0.7916745,Recomendador principal (franja: tarde)
+bajo,131763,tarde,3,Mejores selecciones,3,858,"Godfather, The (1972)",Crime|Drama,1972,0.77680856,Recomendador principal (franja: tarde)
+bajo,131763,tarde,3,Mejores selecciones,4,2329,American History X (1998),Crime|Drama,1998,0.72760737,Recomendador principal (franja: tarde)
+bajo,131763,tarde,3,Mejores selecciones,5,50,"Usual Suspects, The (1995)",Crime|Mystery|Thriller,1995,0.72698784,Recomendador principal (franja: tarde)
+bajo,131763,tarde,3,Mejores selecciones,6,7361,Eternal Sunshine of the Spotless Mind (2004),Drama|Romance|Sci-Fi,2004,0.7219168,Recomendador principal (franja: tarde)
+bajo,131763,tarde,3,Mejores selecciones,7,47,Seven (a.k.a. Se7en) (1995),Mystery|Thriller,1995,0.7083785,Recomendador principal (franja: tarde)
+bajo,131763,tarde,3,Mejores selecciones,8,2028,Saving Private Ryan (1998),Action|Drama|War,1998,0.7004762,Recomendador principal (franja: tarde)
+bajo,131763,tarde,3,Mejores selecciones,9,55820,No Country for Old Men (2007),Crime|Drama,2007,0.7002133,Recomendador principal (franja: tarde)
+bajo,131763,tarde,3,Mejores selecciones,10,48394,"Pan's Labyrinth (Laberinto del fauno, El) (2006)",Drama|Fantasy|Thriller,2006,0.6868881,Recomendador principal (franja: tarde)
+bajo,131763,tarde,4,Su género favorito (Drama),1,68954,Up (2009),Adventure|Animation|Children|Drama,2009,0.6468515,Afinidad histórica en género Drama
+bajo,131763,tarde,4,Su género favorito (Drama),2,6016,City of God (Cidade de Deus) (2002),Action|Adventure|Crime|Drama|Thriller,2002,0.64576733,Afinidad histórica en género Drama
+bajo,131763,tarde,4,Su género favorito (Drama),3,1221,"Godfather: Part II, The (1974)",Crime|Drama,1974,0.64148265,Afinidad histórica en género Drama
+bajo,131763,tarde,4,Su género favorito (Drama),4,1704,Good Will Hunting (1997),Drama|Romance,1997,0.6379328,Afinidad histórica en género Drama
+bajo,131763,tarde,4,Su género favorito (Drama),5,68237,Moon (2009),Drama|Mystery|Sci-Fi|Thriller,2009,0.58820224,Afinidad histórica en género Drama
+bajo,131763,tarde,4,Su género favorito (Drama),6,4878,Donnie Darko (2001),Drama|Mystery|Sci-Fi|Thriller,2001,0.5823448,Afinidad histórica en género Drama
+bajo,131763,tarde,4,Su género favorito (Drama),7,1213,Goodfellas (1990),Crime|Drama,1990,0.57518286,Afinidad histórica en género Drama
+bajo,131763,tarde,4,Su género favorito (Drama),8,2762,"Sixth Sense, The (1999)",Drama|Horror|Mystery,1999,0.5640588,Afinidad histórica en género Drama
+bajo,131763,tarde,4,Su género favorito (Drama),9,1206,"Clockwork Orange, A (1971)",Crime|Drama|Sci-Fi|Thriller,1971,0.56013286,Afinidad histórica en género Drama
+bajo,131763,tarde,4,Su género favorito (Drama),10,48516,"Departed, The (2006)",Crime|Drama|Thriller,2006,0.54763407,Afinidad histórica en género Drama
