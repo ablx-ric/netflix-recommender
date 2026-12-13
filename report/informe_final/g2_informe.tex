@@ -1,0 +1,485 @@
+\documentclass[10pt,a4paper]{article}
+
+% --- Codificación e idioma ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[autostyle=true]{csquotes}
+\usepackage{microtype}
+
+% --- Geometría de página ---
+\usepackage[a4paper,top=2.0cm,bottom=2.0cm,left=2.0cm,right=2.0cm,headheight=14pt]{geometry}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+
+% --- Matemáticas, gráficos y tablas ---
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{figuras/}{../../outputs/figures/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.4em}
+
+% --- Encabezados y pies de página discretos ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textit{“Año de la Esperanza y el Fortalecimiento de la Democracia”}}
+\fancyhead[R]{\footnotesize\textit{UNTRM}}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- Referencias APA 7 ---
+\usepackage[style=apa,backend=biber,sortcites=true]{biblatex}
+\addbibresource{referencias.bib}
+\renewcommand*{\bibfont}{\footnotesize}
+\setlength{\bibitemsep}{1pt}
+
+% --- Hipervínculos ---
+\usepackage[hidelinks]{hyperref}
+
+% --- Compactar espaciado vertical alrededor de títulos y flotantes ---
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-1.6ex \@plus -0.5ex \@minus -0.2ex}{0.8ex \@plus 0.2ex}{\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.2ex \@plus -0.4ex \@minus -0.2ex}{0.5ex \@plus 0.15ex}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+
+\begin{document}
+
+% ===========================================================================
+% PORTADA
+% ===========================================================================
+\begin{titlepage}
+    \thispagestyle{empty}
+    \centering
+    \vspace*{0.6cm}
+    {\large\bfseries UNIVERSIDAD NACIONAL TORIBIO RODRÍGUEZ DE MENDOZA DE AMAZONAS\par}
+    \vspace{0.25cm}
+    {\normalsize Facultad de Ingeniería Zootecnista, Biotecnología, Agronegocios y Ciencia de Datos\par}
+    {\normalsize Escuela Profesional de Ingeniería en Ciencia de Datos e Inteligencia Artificial\par}
+    \vspace{1.2cm}
+
+    \includegraphics[width=4.4cm]{untrm_logo.png}\par
+    \vspace{1.2cm}
+
+    {\normalsize\textsc{Proyecto de Unidad}\par}
+    \vspace{0.45cm}
+    \rule{\textwidth}{0.8pt}\par
+    \vspace{0.4cm}
+    {\LARGE\bfseries Netflix: «Todo es una recomendación»\par}
+    \vspace{0.3cm}
+    {\large Diseño, implementación y evaluación de un prototipo de sistema de recomendación sobre MovieLens 32M\par}
+    \vspace{0.4cm}
+    \rule{\textwidth}{0.8pt}\par
+    \vspace{0.9cm}
+
+    \begin{tabular}{@{}rl@{}}
+        \textbf{Curso:} & Minería de Datos I \\
+        \textbf{Docente:} & Mg. Alva Segura, Daniel Abraham \\
+    \end{tabular}\par
+    \vspace{0.9cm}
+
+    {\normalsize\bfseries Grupo 2 — Integrantes y responsabilidades\par}
+    \vspace{0.4cm}
+    \begin{tabular}{@{}lll@{}}
+        \toprule
+        \textbf{Rol} & \textbf{Integrante} & \textbf{Frente principal} \\
+        \midrule
+        I1 & Cruz Zuta, Enoc Nehemías & Modelado y ajuste de hiperparámetros (Parte C) \\
+        I2 & López Llaja, Abel Ricardo & Evaluación, página de inicio e integración (Partes D y E) \\
+        I3 & Vásquez Rojas, Davy Fabricio & Preparación de datos y exploración (Parte B) \\
+        I4 & Reyna Rodriguez, Fernando & Análisis conceptual y síntesis de conclusiones (Partes A y F) \\
+        \bottomrule
+    \end{tabular}
+
+    \vfill
+    {\normalsize Repositorio reproducible: \url{https://github.com/ablx-ric/netflix-recommender}\par}
+    \vspace{0.25cm}
+    {\normalsize Chachapoyas, Perú — Diciembre de 2026\par}
+\end{titlepage}
+
+\setcounter{page}{2}
+
+\tableofcontents
+\clearpage
+
+
+% ===========================================================================
+% INTRODUCCIÓN
+% ===========================================================================
+\section{Introducción}
+
+En las plataformas de \textit{streaming}, el sistema de recomendación no es un complemento accesorio sino el núcleo de la experiencia de producto: ante catálogos con decenas de miles de títulos y pantallas con atención limitada, decidir qué mostrar, en qué orden y para quién determina el consumo efectivo y la retención de los usuarios. En su caso de estudio industrial, \textcite{amatriain2015} sintetizan la evolución de Netflix en cuatro principios: adoptar un enfoque híbrido en lugar de un único algoritmo, tratar toda la interfaz bajo la premisa «todo es una recomendación», optimizar la página de inicio completa y desplazar el objetivo desde la predicción de estrellas hacia el ranking y las pruebas en línea.
+
+Este informe aplica dichos principios, a escala de prototipo reproducible, sobre \textbf{MovieLens 32M (\texttt{ml-32m})} de \textcite{grouplens2023} \parencite{harper2015}, un conjunto abierto de 32\,000\,204 calificaciones generadas por 200\,948 usuarios sobre 87\,585 películas entre enero de 1995 y octubre de 2023. El propósito no es replicar la arquitectura propietaria de Netflix, sino comprobar empíricamente qué decisiones técnicas sostienen el desempeño: preparación y partición cronológica sin fuga de datos (Parte B), modelado progresivo de cinco enfoques con ajuste en validación temporal (Parte C), evaluación en prueba contrastando error de calificación frente a métricas de ranking y diseño de una prueba A/B (Parte D), armado de páginas de inicio sin títulos repetidos para perfiles heterogéneos (Parte E) y síntesis de conclusiones, limitaciones y pasos hacia producción (Parte F). Todo el flujo se ejecuta con semilla fija (\texttt{RANDOM\_SEED = 42}), descarga reproducible desde Hugging Face y matrices dispersas en memoria (\texttt{scipy.sparse}).
+
+% ===========================================================================
+% PARTE A — ANÁLISIS CONCEPTUAL DEL CASO (MÁX. 2 PÁGINAS)
+% ===========================================================================
+\section{Parte A. Análisis conceptual del caso}
+
+\subsection{A1. Enfoque híbrido frente a un único algoritmo}
+Netflix adopta un enfoque híbrido que combina decenas de algoritmos (vecindarios, factorización de matrices como SVD++, máquinas de Boltzmann restringidas, árboles potenciados por gradiente y modelos lineales, entre otros) en lugar de apostar por un único algoritmo como el aprendizaje profundo \parencite{amatriain2015}. Cada familia captura señales distintas: los vecinos cercanos modelan relaciones locales entre títulos, la factorización resume gustos latentes globales, la popularidad refleja tendencias vigentes y los metadatos mitigan el arranque en frío. Como demostró el Premio Netflix, combinar predictores con errores parcialmente independientes supera a cualquier modelo individual. La ventaja principal es mayor precisión y resiliencia ante cambios de catálogo; los riesgos son mayor complejidad de ingeniería (entrenar, versionar y servir múltiples modelos), necesidad de normalizar escalas incompatibles y menor explicabilidad directa de cada recomendación.
+
+\subsection{A2. «Todo es una recomendación» y análisis de la Figura 2}
+La frase «todo es una recomendación» expresa que casi ningún componente de la página de inicio de Netflix es estático: la pantalla se estructura en filas top-$N$, cada una producida por un recomendador con un fin específico \parencite{amatriain2015}. En la Figura~2 del caso se distinguen filas con señales diferenciadas: \textit{Mejores selecciones} (top-$N$ personalizado alimentado por historial implícito, modelos híbridos y re-ranking), \textit{Seguir viendo} (alimentada por progreso de visualización, recencia de sesión y perfil activo), filas restringidas a un género o microgénero (metadatos de catálogo cruzados con afinidades positivas del usuario), \textit{Populares/Tendencias} (volumen reciente de reproducciones por región) y \textit{Novedades/Originales} (fecha de estreno y afinidad temprana basada en contenido). Sobre MovieLens 32M podemos aproximar cuatro de estas filas, pero no \textit{Seguir viendo} por ausencia de progreso de visualización.
+
+\subsection{A3. Optimización de toda la página (Figura 3)}
+Al reunir múltiples filas en una misma pantalla (como \textit{Reality TV}, \textit{Popular en Netflix} y \textit{Novedades} en la Figura~3 del caso), emergen dos retos que un predictor aislado no resuelve: (i) \textbf{evitar repeticiones}, impidiendo que un título popular y reciente del género favorito aparezca duplicado en varias filas y desperdicie espacio visual; y (ii) \textbf{ordenar las filas}, decidiendo qué bloques ocupan las posiciones superiores donde se concentra la atención del usuario. Un predictor puntual solo estima la relevancia individual $\hat{r}_{ui}$, ignorando la diversidad conjunta, la fatiga visual y la economía de la pantalla; por ello Netflix formula el problema como \textit{optimización de toda la página} (\textit{whole-page optimization}).
+
+\subsection{A4. Por qué Netflix y YouTube abandonaron la predicción de calificaciones}
+Aunque el Premio Netflix impulsó la reducción del RMSE sobre estrellas, tanto Netflix como YouTube concluyeron que predecir calificaciones explícitas no equivale a mejorar el producto \parencite{amatriain2015}. Las valoraciones son ruidosas, cambian con el estado de ánimo y sufren fuerte sesgo de selección (solo se califica lo que se decidió ver) y diferencias de escala entre personas. Además, en matrices extremadamente dispersas (0,19\,\% observado en \texttt{ml-32m}), un error de décimas sobre estrellas dice poco acerca de qué diez títulos conviene ubicar al inicio de la pantalla. Por ello Netflix eliminó las estrellas y migró hacia el ranking y la optimización de página, mientras YouTube optimiza tiempo visto validado en pruebas A/B.
+
+\subsection{A5. «Aprender a clasificar» y equilibrio con popularidad}
+\textit{Aprender a clasificar} (\textit{learning to rank}) reformula la recomendación top-$N$ como un problema de ordenamiento donde importa acertar en los primeros puestos —evaluados con métricas sensibles a la posición como NDCG— mediante algoritmos como RankSVM, RankBoost, RankNet o BPR \parencite{amatriain2015,ricci2015}. Netflix separa la generación de candidatos del ranking final e incorpora deliberadamente la \textbf{popularidad} en el reordenamiento: mostrar títulos reconocidos genera confianza en el sistema, refleja relevancia cultural vigente y fomenta el compromiso, aunque exige vigilar el sesgo de popularidad para no empobrecer la diversidad del catálogo.
+
+\subsection{A6. Variables de contexto en el caso y disponibilidad en MovieLens}
+El caso destaca tres señales contextuales que modifican la recomendación óptima: \textbf{dispositivo} (un televisor en sala sugiere contenidos largos o adultos; una tableta usada por un niño exige contenidos breves e infantiles), \textbf{hora} (por la noche crece la apertura a títulos más maduros frente a la tarde familiar) y \textbf{día de la semana} (películas largas en fin de semana frente a episodios cortos entre semana). En MovieLens 32M solo disponemos de \texttt{timestamp}, del cual derivamos \texttt{hora}, \texttt{dia\_semana} y \texttt{franja\_horaria} (con la limitación de estar en UTC y no en hora local). Faltan dispositivo, progreso de visualización, sesión, ubicación y desambiguación de perfiles dentro de una misma cuenta.
+
+\subsection{A7. Procedimiento «fuera de línea--en línea»}
+Netflix combina dos fases complementarias \parencite{amatriain2015}: (1) la \textbf{evaluación fuera de línea} (\textit{offline}) utiliza particiones históricas y métricas como RMSE, Precision@$N$, Recall@$N$ y NDCG@$N$ como primer filtro rápido y de bajo costo para descartar ideas débiles sin afectar a usuarios reales; y (2) las \textbf{pruebas A/B en línea} (\textit{online}) validan causalmente los mejores candidatos sobre tráfico real midiendo compromiso efectivo (horas vistas, finalización, retención) y métricas de guarda. Los datos generados en línea retroalimentan la siguiente iteración fuera de línea.
+
+\subsection{A8. Netflix frente a YouTube: entornos distintos, decisiones distintas}
+Aunque ambos recomiendan video, operan en contextos opuestos \parencite{amatriain2015}. Netflix gestiona un catálogo curado, relativamente acotado y estable, con piezas largas y alto costo de elección para el usuario; por eso prioriza modelar gustos duraderos, optimizar la presentación y componer la página completa. YouTube enfrenta un catálogo masivo y efímero en crecimiento continuo, con videos breves y abundantes señales implícitas; esa escala exige arquitecturas de dos etapas centradas en velocidad, frescura extrema y optimización del tiempo de visualización mediante aprendizaje profundo.
+
+% ===========================================================================
+% PARTE B — COMPRENSIÓN Y PREPARACIÓN DE LOS DATOS
+% ===========================================================================
+\section{Parte B. Comprensión y preparación de los datos}
+
+\subsection{B.1 Dimensiones, calidad y dispersión de la matriz}
+El conjunto crudo \texttt{ml-32m} \parencite{grouplens2023,harper2015} descargado desde Hugging Face contiene \textbf{32\,000\,204 calificaciones}, \textbf{200\,948 usuarios} y \textbf{87\,585 películas} en \texttt{movies.csv} (de las cuales 84\,432 reciben al menos una calificación y 3\,153 nunca fueron valoradas), abarcando desde el \texttt{1995-01-09} hasta el \texttt{2023-10-13} (UTC). Las columnas de \texttt{ratings.csv} (\texttt{userId}, \texttt{movieId}, \texttt{rating} en pasos de 0,5 de 0,5 a 5,0, y \texttt{timestamp}) presentan \textbf{0 valores faltantes} y \textbf{0 pares duplicados} \texttt{(userId, movieId)}.
+
+La matriz usuario--película cruda presenta apenas \textbf{0,1886\,\% de celdas observadas} (99,8114\,\% vacías; 1 observación por cada 530 pares). Tras el filtrado justificado en la sección~B.4, el conjunto conserva \textbf{31\,722\,609 filas}, \textbf{200\,763 usuarios} y \textbf{23\,350 películas}, elevando la densidad a \textbf{0,6767\,\%} (99,3233\,\% vacías). Densificar incluso la matriz filtrada en \texttt{float32} exigiría $200\,763 \times 23\,350 \times 4\text{ bytes} \approx 18,8\text{ GB}$ de RAM, por lo que todo el procesamiento usa lectura por lotes, tipos compactos (\texttt{int32}, \texttt{float32}, \texttt{int8}, \texttt{category}) y matrices dispersas CSR/CSC.
+
+\subsection{B.2 Distribución de calificaciones y cola larga de popularidad}
+Las calificaciones se concentran en la zona alta (Figura~\ref{fig:fig01}): \textbf{4,0 estrellas es la moda (26,3\,\%)}, seguida de 3,0 (18,9\,\%), con media global de 3,545 y exactamente \textbf{50,0\,\% de interacciones con $\text{rating} \ge 4,0$}. Esta asimetría respalda dos decisiones: usar $\text{rating} \ge 4,0$ como señal implícita positiva («vio y le gustó») y anticipar que el RMSE será poco discriminativo frente a predictores sesgados hacia la media.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{fig01_distribucion_ratings.png}
+    \caption{Distribución de calificaciones (a) y proporción acumulada por umbral (b) en MovieLens 32M filtrado.}
+    \label{fig:fig01}
+\end{figure}
+
+La popularidad exhibe una \textbf{cola larga extrema} (Figura~\ref{fig:fig02}): el \textbf{10\,\% de las películas más vistas (2\,335 títulos) concentra el 79,0\,\% de todas las calificaciones}, el 1\,\% superior reúne el 28,2\,\% y el coeficiente de Gini alcanza \textbf{0,855} (mediana de 112 calificaciones por película frente a una media de 1\,358). Esta concentración explica por qué la popularidad será una línea base muy difícil de batir en top-10 y por qué las películas en la cola extrema carecen de señal para estimar vecinos o factores latentes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{fig02_cola_larga_popularidad.png}
+    \caption{Cola larga de popularidad por rango en escala log--log (a) y curva de concentración de Lorenz (b).}
+    \label{fig:fig02}
+\end{figure}
+
+\subsection{B.3 Actividad por usuario, géneros y patrones temporales}
+La actividad por usuario también presenta fuerte asimetría (Figura~\ref{fig:fig03}a): mediana de \textbf{73 calificaciones}, percentil 90 en \textbf{362}, percentil 99 en \textbf{1\,276} y máximo de 16\,121 (media de 158). En géneros (Figura~\ref{fig:fig03}b), dominan \textbf{Drama} (16,0\,\% de asignaciones, media 3,69), \textbf{Comedia} (12,9\,\%, media 3,44), \textbf{Acción} (11,1\,\%, media 3,48) y \textbf{Thriller} (10,0\,\%).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{fig03_actividad_usuarios_generos.png}
+    \caption{Distribución de actividad por usuario en escala logarítmica (a) e interacciones y media por género (b).}
+    \label{fig:fig03}
+\end{figure}
+
+A partir de \texttt{timestamp} (UTC) se derivaron \texttt{hora} (0--23), \texttt{dia\_semana} (0 = lunes) y \texttt{franja\_horaria} (\texttt{madrugada} 0--5, \texttt{manana} 6--11, \texttt{tarde} 12--17, \texttt{noche} 18--23). La Figura~\ref{fig:fig04} muestra que la actividad alcanza su pico a las \textbf{21:00 UTC (5,9\,\%)}, la franja \texttt{noche} concentra el \textbf{33,6\,\%} de las calificaciones (frente a 16,5\,\% en \texttt{manana}) y el fin de semana acumula \textbf{29,9\,\%} (domingo: 15,7\,\%). En contraste, la calificación media varía solo \textbf{0,022 estrellas} entre franjas: la hora explica \textit{cuándo} se consume, no qué nota se otorga.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.93\textwidth]{fig04_patrones_temporales.png}
+    \caption{Patrones temporales por hora UTC, día de la semana, franja horaria, evolución anual y calificación media.}
+    \label{fig:fig04}
+\end{figure}
+
+\subsection{B.4 Filtrado justificado, partición temporal y arranque en frío}
+El análisis de sensibilidad de la Tabla~\ref{tab:filtro} justifica fijar un mínimo de \textbf{20 calificaciones por película y 20 por usuario} (en una sola pasada, primero ítems y luego usuarios): se elimina el 72,3\,\% de títulos marginales con menos de 20 votos en 28 años mientras se conserva el \textbf{99,13\,\% de las interacciones} (31\,722\,609 filas, 200\,763 usuarios, 23\,350 películas).
+
+\begin{table}[H]
+    \centering
+    \caption{Sensibilidad del umbral mínimo de calificaciones por película en \texttt{ml-32m}.}
+    \label{tab:filtro}
+    \small
+    \begin{tabular}{@{}rrrrr@{}}
+        \toprule
+        \textbf{Mín. calif./película} & \textbf{Películas conservadas} & \textbf{\% catálogo} & \textbf{Interacciones conservadas} & \textbf{\% interacciones} \\
+        \midrule
+        1 & 84\,432 & 100,00\,\% & 32\,000\,204 & 100,00\,\% \\
+        5 & 43\,884 & 51,98\,\% & 31\,921\,467 & 99,75\,\% \\
+        10 & 31\,961 & 37,85\,\% & 31\,842\,705 & 99,51\,\% \\
+        \textbf{20 (elegido)} & \textbf{23\,350} & \textbf{27,66\,\%} & \textbf{31\,725\,920} & \textbf{99,14\,\%} \\
+        50 & 16\,034 & 18,99\,\% & 31\,498\,689 & 98,43\,\% \\
+        100 & 12\,191 & 14,44\,\% & 31\,228\,923 & 97,59\,\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Se aplicó una \textbf{partición estrictamente temporal} (80\,\% más antiguo para \texttt{train}, 20\,\% más reciente para \texttt{test}; dentro de \texttt{train}, 80\,\%/20\,\% para \texttt{train\_sub} y \texttt{val}), con cortes en \texttt{2015-10-22} (\texttt{val}) y \texttt{2018-09-01} (\texttt{test}). Frente a una partición aleatoria, que mezclaría interacciones de 2023 en entrenamiento con 2015 en prueba introduciendo fuga del futuro, el corte cronológico reproduce el despliegue real. La Tabla~\ref{tab:splits} cuantifica su consecuencia principal: el \textbf{arranque en frío} por recambio de cohortes de usuarios. En \texttt{test} aparecen 30\,915 usuarios nuevos y 2\,398 películas nuevas; solo el \textbf{11,97\,\% de los pares} tiene usuario y película conocidos en \texttt{train}, y exactamente \textbf{7\,642 usuarios} cumplen la condición de evaluación en ranking (presentes en \texttt{train} con al menos un positivo en \texttt{test}).
+
+\begin{table}[H]
+    \centering
+    \caption{Resumen de particiones temporales y magnitud del arranque en frío (\texttt{tab01\_resumen\_datos\_split.csv}).}
+    \label{tab:splits}
+    \scriptsize
+    \begin{tabular}{@{}lrrrrrrr@{}}
+        \toprule
+        \textbf{Partición} & \textbf{Filas} & \textbf{Usuarios} & \textbf{Películas} & \textbf{Densidad} & \textbf{Usuarios nuevos} & \textbf{Pares sin historial} & \textbf{Periodo (UTC)} \\
+        \midrule
+        \texttt{train} & 25\,378\,087 & 169\,848 & 20\,952 & 0,713\,\% & --- & 0,00\,\% & 1995-01 a 2018-09 \\
+        \texttt{train\_sub} & 20\,302\,469 & 142\,404 & 17\,769 & 0,802\,\% & 0 & 0,00\,\% & 1995-01 a 2015-10 \\
+        \texttt{val} & 5\,075\,618 & 33\,340 & 20\,685 & 0,736\,\% & 27\,444 & 89,24\,\% & 2015-10 a 2018-09 \\
+        \texttt{test} & 6\,344\,522 & 38\,719 & 23\,136 & 0,708\,\% & 30\,915 & 88,03\,\% & 2018-09 a 2023-10 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% ===========================================================================
+% PARTE C — MODELADO Y JUSTIFICACIÓN DE HIPERPARÁMETROS
+% ===========================================================================
+\section{Parte C. Modelado y ajuste de hiperparámetros}
+
+Los cinco modelos se implementaron en \texttt{src/models.py} bajo una interfaz común (\texttt{BaseRecommender}) con \texttt{RANDOM\_SEED = 42}, matrices dispersas y \textit{fallback} explícito para arranque en frío (línea base de sesgos regularizados en calificación \parencite{koren2010} y popularidad en ranking). \textbf{Todo el ajuste se realizó entrenando en \texttt{train\_sub} y midiendo en \texttt{val} (5\,781 usuarios evaluables)}; \texttt{test} nunca intervino en la selección. El criterio principal fue maximizar \texttt{NDCG@10} respetando su error estándar entre usuarios (Figura~\ref{fig:fig05} y Tabla~\ref{tab:val}).
+
+\begin{enumerate}
+    \item \textbf{Línea base por popularidad (\texttt{PopularityRecommender}):} se compararon conteo histórico (\texttt{NDCG@10 = 0,0958}), promedio bayesiano con $m = 100$ (\texttt{0,0776}) y conteo en ventanas recientes de 30 a 730 días. La ventana de \textbf{30 días} alcanzó \texttt{NDCG@10 = 0,1749} (+83\,\% sobre el conteo histórico), porque bajo partición temporal las tendencias inmediatas al corte reflejan mejor el consumo posterior que los clásicos acumulados en 20 años.
+    \item \textbf{Vecinos más cercanos ítem--ítem (\texttt{ItemKNNRecommender}):} emplea similitud \textbf{coseno ajustada} sobre residuos $r_{ui} - (\mu + b_u + b_i)$ con \textit{shrinkage} $n_{ij}/(n_{ij}+\lambda)$, conservando en formato disperso solo los $k$ vecinos positivos más cercanos. Se exploraron $k \in \{10, 20, 50, 100, 200\}$ y $\lambda \in \{0, 25, 100\}$. Se eligió \textbf{$k = 100$, $\lambda = 100$} (\texttt{NDCG@10 = 0,1706 $\pm$ 0,0028}, \texttt{RMSE\_caliente = 0,8673}); con $k = 200$ el ranking se estanca mientras el RMSE sigue bajando ligeramente (\texttt{0,8584}), confirmando que el $k$ óptimo depende de la métrica.
+    \item \textbf{Factorización de matrices (\texttt{MatrixFactorizationRecommender}):} modela $\hat{r}_{ui} = \mu + b_u + b_i + \mathbf{p}_u \cdot \mathbf{q}_i$ aplicando \texttt{TruncatedSVD} aleatorizado sobre la matriz dispersa de residuos ($f \in \{0, 5, 10, 20, 50, 100, 200\}$). Se eligió \textbf{$f = 100$} (21,9\,\% de varianza explicada, \texttt{RMSE\_caliente = 0,8701}, \texttt{NDCG@10 = 0,0914}); con $f = 200$ el RMSE deja de mejorar y el ranking cae a \texttt{0,0849} por sobreajuste al ruido.
+    \item \textbf{Modelo híbrido (\texttt{HybridRecommender}):} combina la unión de los 200 mejores candidatos de Item-KNN y SVD tras \textbf{normalizar min--max por usuario} a $[0, 1]$ (imprescindible porque Item-KNN suma similitudes y SVD predice estrellas). La mezcla equilibrada \textbf{$w_{\text{knn}} = 0,50$, $w_{\text{mf}} = 0,50$} elevó \texttt{NDCG@10} a \textbf{0,1827} (+7,1\,\% sobre Item-KNN solo y primer modelo personalizado en superar la popularidad reciente).
+    \item \textbf{Re-ranking con popularidad y contexto (\texttt{ContextualReranker}):} reordena el \textit{pool} de 100 candidatos del híbrido mediante $\text{score} = \alpha\,\text{modelo} + \beta\,\text{popularidad} + \gamma\,\text{contexto}$ ($\alpha + \beta + \gamma = 1$, normalizados min--max por usuario), donde la popularidad usa $\log(1 + \text{conteo}_{30\text{d}})$ y el contexto estima la afinidad de género del usuario en su \texttt{franja\_horaria} aprendida en entrenamiento con suavizado $m = 10$. Al evaluar la grilla de 66 combinaciones (paso 0,1), la configuración óptima fue \textbf{$\alpha = 0,40$, $\beta = 0,60$, $\gamma = 0,00$} (\texttt{NDCG@10 = 0,1926}, +5,4\,\% sobre el híbrido, reduciendo la cobertura de 7,5\,\% a 4,1\,\%). El peso $\gamma = 0,00$ constituye un \textbf{resultado negativo honesto}: $\gamma = 0,10$ empató dentro del error estándar (\texttt{0,1919}) y $\gamma \ge 0,40$ degradó el ranking, coherente con las marcas de tiempo en UTC y la escasa variación horaria observada en la Parte B.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.94\textwidth]{fig05_tuning_modelos.png}
+    \caption{Resultados del ajuste de hiperparámetros en \texttt{val} (\texttt{n = 5\,781} usuarios) para las etapas C1--C5.}
+    \label{fig:fig05}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Resumen de los modelos seleccionados en validación (\texttt{train\_sub} $\rightarrow$ \texttt{val}, \texttt{tab02\_resumen\_mejores.csv}).}
+    \label{tab:val}
+    \scriptsize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}llcccccc@{}}
+        \toprule
+        \textbf{Etapa y modelo} & \textbf{Hiperparámetros} & \textbf{RMSE} & \textbf{RMSE cal.} & \textbf{P@10} & \textbf{R@10} & \textbf{NDCG@10 ($\pm$ EE)} & \textbf{Cob.} \\
+        \midrule
+        C1 · Popularidad & Reciente 30\,d & --- & --- & 0,1578 & 0,0613 & 0,1749 $\pm$ 0,0028 & 1,06\,\% \\
+        C2 · Item-KNN & $k = 100,\; \lambda = 100$ & 1,0070 & 0,8673 & 0,1517 & 0,0509 & 0,1706 $\pm$ 0,0028 & 9,62\,\% \\
+        C3 · Factorización SVD & $f = 100$ & 1,0072 & 0,8701 & 0,0717 & 0,0259 & 0,0914 $\pm$ 0,0021 & 2,75\,\% \\
+        C4 · Híbrido & $w_{\text{knn}}=0,5,\; w_{\text{mf}}=0,5$ & --- & --- & 0,1615 & 0,0583 & 0,1827 $\pm$ 0,0029 & 7,54\,\% \\
+        C5 · Re-ranking & $\alpha=0,4,\; \beta=0,6,\; \gamma=0,0$ & --- & --- & \textbf{0,1709} & \textbf{0,0629} & \textbf{0,1926 $\pm$ 0,0030} & 4,07\,\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% ===========================================================================
+% PARTE D — EVALUACIÓN OFFLINE Y DISEÑO DE PRUEBA A/B
+% ===========================================================================
+\section{Parte D. Evaluación en prueba y diseño de prueba A/B}
+
+\subsection{D.1 Comparación final en \texttt{test}: error frente a ranking}
+Con los hiperparámetros fijados en \texttt{best\_params.json}, los cinco modelos se reentrenaron una sola vez sobre \texttt{train} completo (25,38\,M filas; 532,9\,MB en RAM tras compactar tipos) y se evaluaron en \texttt{test} mediante \texttt{src/metrics.py} (previamente verificado con pruebas unitarias manuales). El ranking se midió sobre los \textbf{7\,642 usuarios} presentes en \texttt{train} con al menos un positivo ($\text{rating} \ge 4,0$) en \texttt{test}; los errores \texttt{RMSE} y \texttt{MAE} se calcularon sobre los 6\,344\,522 pares globales (incluyendo \textit{fallback}) y sobre los 759\,411 pares \textbf{en caliente} (11,97\,\%). La Tabla~\ref{tab:test} y la Figura~\ref{fig:fig06} resumen los resultados definitivos.
+
+\begin{table}[H]
+    \centering
+    \caption{Comparación final de los cinco modelos sobre \texttt{test} (\texttt{n = 7\,642} usuarios; \texttt{tab03\_comparacion\_modelos.csv}).}
+    \label{tab:test}
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabular}{@{}lcccccccc@{}}
+        \toprule
+        \textbf{Modelo} & \textbf{RMSE} & \textbf{MAE} & \textbf{RMSE cal.} & \textbf{MAE cal.} & \textbf{P@10} & \textbf{R@10} & \textbf{NDCG@10 ($\pm$ EE)} & \textbf{Cob.} \\
+        \midrule
+        Popularidad (30\,d) & --- & --- & --- & --- & 0,1434 & 0,0532 & 0,1572 $\pm$ 0,0023 & 1,08\,\% \\
+        Item-KNN ($k=100, \lambda=100$) & \textbf{0,9617} & \textbf{0,7303} & \textbf{0,8480} & \textbf{0,6176} & 0,1578 & 0,0478 & 0,1781 $\pm$ 0,0026 & \textbf{9,51\,\%} \\
+        Factorización SVD ($f=100$) & 0,9622 & 0,7317 & 0,8524 & 0,6295 & 0,0637 & 0,0211 & 0,0690 $\pm$ 0,0015 & 2,34\,\% \\
+        Híbrido ($0,5/0,5$) & --- & --- & --- & --- & 0,1674 & 0,0527 & 0,1894 $\pm$ 0,0027 & 7,47\,\% \\
+        \textbf{Re-ranking ($\alpha=0,4, \beta=0,6$)} & --- & --- & --- & --- & \textbf{0,1783} & \textbf{0,0590} & \textbf{0,2023 $\pm$ 0,0028} & 4,28\,\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{fig06_comparacion_metricas.png}
+    \caption{Evaluación final en \texttt{test}: (a) error global y en caliente (modelos 2 y 3); (b) métricas de ranking Top-10 con IC 95\,\% en \texttt{NDCG@10} sobre \texttt{n = 7\,642} usuarios.}
+    \label{fig:fig06}
+\end{figure}
+
+El contraste responde directamente a las preguntas de evaluación del caso:
+\begin{itemize}
+    \item \textbf{Divergencia entre RMSE y ranking:} en error de calificación, Item-KNN y SVD quedan prácticamente empatados (\texttt{RMSE} global de 0,9617 frente a 0,9622, brecha de 0,0005 estrellas; \texttt{RMSE\_caliente} de 0,8480 frente a 0,8524). Sin embargo, en ranking Item-KNN obtiene \textbf{2,58$\times$ más \texttt{NDCG@10}} (0,1781 frente a 0,0690) y \textbf{2,48$\times$ más \texttt{Precision@10}} (0,1578 frente a 0,0637). Además, la popularidad reciente supera en \texttt{Recall@10} (0,0532) tanto a Item-KNN (0,0478) como al Híbrido (0,0527). Minimizar error cuadrático sobre estrellas no predice qué modelo acierta el top-10.
+    \item \textbf{Dificultad de superar la popularidad:} la popularidad reciente fija un piso alto (\texttt{NDCG@10 = 0,1572}) gracias a la concentración de la cola larga (79\,\% en el top 10\,\%), pero a cambio de una cobertura mínima del \textbf{1,08\,\%} (unos 227 de 20\,952 títulos) y nula personalización.
+    \item \textbf{Aporte del híbrido y del re-ranking:} pese a su debilidad individual, SVD aporta estructura latente complementaria: el \textbf{Híbrido} eleva \texttt{NDCG@10} a \textbf{0,1894} (+6,3\,\% sobre Item-KNN, más de 4 errores estándar) preservando \textbf{7,47\,\%} de cobertura. El \textbf{Re-ranking} logra el mejor resultado en todas las métricas de ranking (\texttt{NDCG@10 = 0,2023}, +6,8\,\% sobre el híbrido y +28,7\,\% sobre popularidad; \texttt{Precision@10 = 0,1783}; \texttt{Recall@10 = 0,0590}), reduciendo la cobertura a \textbf{4,28\,\%} (casi 4$\times$ la de popularidad). Al evaluar de manera diagnóstica $\gamma = 0,10$ ($\alpha=0,3, \beta=0,6$) en \texttt{test}, \texttt{NDCG@10} pasó a $0,2034 \pm 0,0027$ (+0,0011, dentro de 1\,EE y estadísticamente indistinguible) con cobertura menor (3,87\,\%), ratificando el hallazgo de validación sobre las marcas horarias UTC.
+\end{itemize}
+
+\subsection{D.2 Diseño conceptual de prueba A/B en línea (sin ejecución)}
+Siguiendo el ciclo \textit{offline--online} de \textcite{amatriain2015}, la evaluación offline filtró el espacio de diseño sin exponer usuarios a modelos subóptimos; la validación causal requiere un experimento A/B en producción (Tabla~\ref{tab:ab}).
+
+\begin{table}[H]
+    \centering
+    \caption{Diseño de prueba A/B en línea para validar el modelo ganador (\texttt{Re-ranking}) frente al \texttt{Híbrido} puro.}
+    \label{tab:ab}
+    \scriptsize
+    \begin{tabularx}{\textwidth}{@{}lX@{}}
+        \toprule
+        \textbf{Elemento} & \textbf{Especificación propuesta} \\
+        \midrule
+        \textbf{Hipótesis} & $H_0$: $\mu_B = \mu_A$ (sin cambio en compromiso). $H_1$: $\mu_B \neq \mu_A$ (prueba bilateral para detectar mejoras o regresiones). \\
+        \textbf{Grupos y asignación} & Control A (\texttt{Híbrido} puro) vs. Tratamiento B (\texttt{Re-ranking} $\alpha=0,4, \beta=0,6$). Asignación 50\,\%/50\,\% por \textbf{usuario/perfil}, estratificada por nivel de actividad (alto, moderado, bajo). \\
+        \textbf{Métrica principal (OEC)} & Tasa de reproducciones efectivas ($\ge 5$\,min) iniciadas desde la página de inicio (o horas reproducidas efectivas por usuario activo). \\
+        \textbf{Métricas de guarda} & Latencia P95 de renderizado, tasa de abandono temprano ($<2$\,min), \textbf{cobertura/diversidad efectiva de títulos reproducidos} (para vigilar la caída de 7,47\,\% a 4,28\,\%) y tasa de errores/cancelaciones. \\
+        \textbf{Tamaño y duración} & Con $\alpha = 0,05$, potencia $1-\beta = 0,80$, tasa base $p_0 = 20$\,\% y MDE relativo de $+2$\,\% ($p_1 = 20,4$\,\%), se requieren $\approx 158\,000$ usuarios por brazo ($\approx 316\,000$ totales). \textbf{Duración mínima: 14 días completos} (dos ciclos semanales) para capturar estacionalidad y amortiguar el efecto novedad. \\
+        \textbf{Riesgos y control} & \textit{Efecto novedad} (separar días 1--3 y verificar estabilidad en semana 2), \textit{contaminación por cuentas compartidas} (aleatorizar por hogar/cuenta), \textit{sesgo de popularidad} (umbral mínimo de diversidad en guardrails) y \textit{peeking} (respetar el horizonte fijado). \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+% ===========================================================================
+% PARTE E — PÁGINA DE INICIO (OPTIMIZACIÓN DE TODA LA PÁGINA)
+% ===========================================================================
+\section{Parte E. Página de inicio: optimización de toda la página}
+
+\subsection{E.1 Perfiles reales seleccionados y construcción sin duplicados}
+Con \texttt{src/homepage.py} y semilla \texttt{RANDOM\_SEED = 42}, se seleccionaron tres usuarios reales de \texttt{train} bajo umbrales cuantitativos explícitos (Tabla~\ref{tab:perfiles}). Para cada uno se generaron \textbf{4 filas de 10 películas} (40 títulos por página): \textit{Mejores selecciones} (modelo ganador \texttt{Re-ranking}), \textit{Populares} (popularidad reciente de 30 días en \texttt{train}), \textit{Su género favorito} (género dominante en positivos $\ge 4,0$) y \textit{Novedades} (estrenos más recientes presentes en \texttt{train}, hasta 2018, con respaldo mínimo de votos). Todas las aserciones de integridad aprobaron: \textbf{0 películas repetidas entre filas}, \textbf{0 ítems ya vistos en \texttt{train}} y \textbf{0 fuga de estrenos posteriores a 2018}.
+
+\begin{table}[H]
+    \centering
+    \caption{Perfiles de usuario reales seleccionados en \texttt{train} con umbrales cuantitativos (\texttt{seed = 42}).}
+    \label{tab:perfiles}
+    \scriptsize
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{tabular}{@{}lcccccll@{}}
+        \toprule
+        \textbf{Perfil} & \textbf{\texttt{userId}} & \textbf{Ratings} & \textbf{Pos.} & \textbf{Perc.} & \textbf{Franja} & \textbf{Umbral} & \textbf{Orden de filas asignado} \\
+        \midrule
+        Alto & 17772 & 759 & 311 & P97,3 & \texttt{manana} & $\ge \text{P90}$ (346) & Mejores $\rightarrow$ Drama $\rightarrow$ Novedades $\rightarrow$ Populares \\
+        Moderado & 155923 & 53 & 22 & P40,6 & \texttt{madrugada} & P40--P60 (53--95) & Mejores $\rightarrow$ Populares $\rightarrow$ Drama $\rightarrow$ Novedades \\
+        Bajo & 131763 & 24 & 12 & P10,6 & \texttt{tarde} & $\le \text{P25}$ (35) & Populares $\rightarrow$ Novedades $\rightarrow$ Mejores $\rightarrow$ Drama \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+La Tabla~\ref{tab:homepages} presenta una muestra (Top-4 por fila; listados completos de 40 títulos en \path{outputs/tables/tab04_homepage_alto.csv}, \path{tab04_homepage_moderado.csv} y \path{tab04_homepage_bajo.csv}). La deduplicación priorizada es directamente verificable: en el perfil \textbf{Alto}, donde \textit{Novedades} antecede a \textit{Populares}, \textit{Avengers: Infinity War (2018)} y \textit{Deadpool 2 (2018)} aparecen en \textit{Novedades} y se excluyen de \textit{Populares}; en los perfiles \textbf{Moderado} y \textbf{Bajo}, donde \textit{Populares} tiene mayor prioridad, ambos títulos encabezan \textit{Populares} y \textit{Novedades} los omite automáticamente, iniciando con \textit{Incredibles 2 (2018)}.
+
+\begin{table}[H]
+    \centering
+    \caption{Muestra de las páginas de inicio generadas (Top-4 de 10 por fila; 40 títulos únicos y no vistos por perfil).}
+    \label{tab:homepages}
+    \scriptsize
+    \begin{tabularx}{\textwidth}{@{}llX@{}}
+        \toprule
+        \textbf{Perfil} & \textbf{Orden y fila} & \textbf{Primeros 4 títulos de la fila (de 10 sin repetición)} \\
+        \midrule
+        \textbf{Alto} & 1. Mejores selecciones & \textit{Dr. Strangelove} (1964), \textit{Chinatown} (1974), \textit{A Clockwork Orange} (1971), \textit{The Godfather: Part II} (1974) \\
+        (\texttt{17772}) & 2. Género fav. (Drama) & \textit{Eternal Sunshine\ldots} (2004), \textit{12 Angry Men} (1957), \textit{Crouching Tiger\ldots} (2000), \textit{The Royal Tenenbaums} (2001) \\
+         & 3. Novedades & \textit{Avengers: Infinity War} (2018), \textit{Deadpool 2} (2018), \textit{Incredibles 2} (2018), \textit{Mission: Impossible -- Fallout} (2018) \\
+         & 4. Populares & \textit{The Matrix} (1999), \textit{The Dark Knight} (2008), \textit{LOTR: Return of the King} (2003), \textit{LOTR: Two Towers} (2002) \\
+        \midrule
+        \textbf{Moderado} & 1. Mejores selecciones & \textit{The Godfather: Part II} (1974), \textit{Pulp Fiction} (1994), \textit{Goodfellas} (1990), \textit{Reservoir Dogs} (1992) \\
+        (\texttt{155923}) & 2. Populares & \textit{Avengers: Infinity War} (2018), \textit{The Matrix} (1999), \textit{Deadpool 2} (2018), \textit{Inception} (2010) \\
+         & 3. Género fav. (Drama) & \textit{American Beauty} (1999), \textit{Apocalypse Now} (1979), \textit{A Clockwork Orange} (1971), \textit{Full Metal Jacket} (1987) \\
+         & 4. Novedades & \textit{Incredibles 2} (2018), \textit{Mission: Impossible -- Fallout} (2018), \textit{Isle of Dogs} (2018), \textit{A Quiet Place} (2018) \\
+        \midrule
+        \textbf{Bajo} & 1. Populares & \textit{Avengers: Infinity War} (2018), \textit{The Shawshank Redemption} (1994), \textit{Deadpool 2} (2018), \textit{Inception} (2010) \\
+        (\texttt{131763}) & 2. Novedades & \textit{Incredibles 2} (2018), \textit{Mission: Impossible -- Fallout} (2018), \textit{Isle of Dogs} (2018), \textit{A Quiet Place} (2018) \\
+         & 3. Mejores selecciones & \textit{Memento} (2000), \textit{Schindler's List} (1993), \textit{The Godfather} (1972), \textit{American History X} (1998) \\
+         & 4. Género fav. (Drama) & \textit{Up} (2009), \textit{City of God} (2002), \textit{The Godfather: Part II} (1974), \textit{Good Will Hunting} (1997) \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{E.2 Justificación del orden de filas y efecto del dispositivo}
+El orden de filas (\texttt{row\_order}) adapta la composición de la pantalla a la densidad de historial: en el \textbf{perfil alto} (759 calificaciones), la señal colaborativa es precisa y revela afinidades cinéfilas específicas, por lo que las dos filas personalizadas ocupan la zona superior; en el \textbf{perfil moderado} (53 calificaciones), \textit{Mejores selecciones} se equilibra con un ancla inmediata de confianza social en \textit{Populares}; y en el \textbf{perfil bajo} (24 calificaciones, próximo al arranque en frío), priorizar \textit{Populares} y \textit{Novedades} reduce la varianza inicial mientras se acumula historial para personalizar.
+
+Si MovieLens incluyera la variable \textbf{dispositivo}, cambiarían tanto el re-ranking como la disposición de la pantalla: en un \textbf{televisor inteligente} (sesiones largas o familiares) se priorizarían largometrajes de mayor duración, estrenos de alto impacto y mayor ancho de fila; en un \textbf{teléfono móvil} (sesiones breves en movilidad y pantalla estrecha) pesarían más contenidos cortos y ligeros concentrados en las dos primeras filas; y en una \textbf{tableta} de uso infantil dentro de una cuenta compartida el sistema elevaría filas de \texttt{Animation}/\texttt{Children} sin contaminar el perfil nocturno del televisor. Asimismo, disponer de \textbf{progreso de visualización} habilitaría la fila \textit{Seguir viendo}, ausente en este prototipo.
+
+% ===========================================================================
+% PARTE F — CONCLUSIONES, LIMITACIONES Y RECOMENDACIONES
+% ===========================================================================
+\section{Parte F. Conclusiones, limitaciones y recomendaciones}
+
+\subsection{F.1 Hallazgos principales frente a las lecciones del caso Netflix}
+El prototipo sobre MovieLens 32M confirma empíricamente cuatro lecciones centrales de \textcite{amatriain2015} y matiza una quinta:
+\begin{enumerate}
+    \item \textbf{El RMSE no gobierna el ranking:} Item-KNN y SVD empatan en error de calificación (\texttt{RMSE} global 0,9617 vs. 0,9622; en caliente 0,8480 vs. 0,8524), pero difieren por un factor de 2,58$\times$ en \texttt{NDCG@10} (0,1781 vs. 0,0690).
+    \item \textbf{El enfoque híbrido supera a sus componentes:} combinar SVD (débil por sí solo) con Item-KNN sobre puntajes normalizados min--max por usuario eleva \texttt{NDCG@10} a 0,1894 (+6,3\,\% sobre Item-KNN) preservando 7,47\,\% de cobertura.
+    \item \textbf{Mezclar con popularidad mejora el top-10 a costa de diversidad:} el re-ranking ($\alpha=0,4, \beta=0,6$) alcanza el mejor \texttt{NDCG@10} global (0,2023; +28,7\,\% sobre popularidad), reduciendo la cobertura de 7,47\,\% a 4,28\,\%.
+    \item \textbf{La composición de página completa evita duplicados y adapta la experiencia:} priorizar filas según el perfil del usuario elimina colisiones entre \textit{Populares} y \textit{Novedades} y resuelve la transición desde baja hasta alta actividad.
+    \item \textbf{Matiz sobre el contexto en MovieLens:} aunque el volumen varía notablemente por hora y día, la afinidad de género por \texttt{franja\_horaria} no produjo ganancias estadísticamente significativas ($\gamma=0,0$ en validación; $\gamma=0,1$ dentro de 1\,EE en \texttt{test}), recordando que el contexto solo aporta cuando es fiel a la sesión real del usuario.
+\end{enumerate}
+
+\subsection{F.2 Limitaciones del prototipo}
+\begin{itemize}
+    \item \textbf{Dispersión extrema y arranque en frío:} con solo 0,68\,\% de celdas observadas y un corte temporal global, el 88,03\,\% de los pares de \texttt{test} carece de historial colaborativo (30\,915 usuarios nuevos), limitando el ranking a 7\,642 usuarios y haciendo depender el RMSE global del \textit{fallback}.
+    \item \textbf{Ausencia de señales clave de producto:} faltan dispositivo, progreso de visualización, impresiones mostradas (exposiciones sin clic) y separación de personas dentro de una cuenta.
+    \item \textbf{Marcas de tiempo en UTC:} las franjas horarias no reflejan necesariamente la hora local del usuario, atenuando la señal contextual.
+    \item \textbf{Sesgo de popularidad y simplificación del modelo latente:} el re-ranking ganador concentra recomendaciones en el 4,28\,\% del catálogo, y \texttt{TruncatedSVD} trata las celdas no observadas como iguales a la línea base en lugar de optimizar explícitamente pérdidas de ranking implícito.
+\end{itemize}
+
+\subsection{F.3 Mejoras y próximos pasos hacia producción}
+Para llevar este prototipo a un entorno real de \textit{streaming} se proponen cuatro pasos: (1) sustituir \texttt{TruncatedSVD} por factorización implícita orientada a ranking (ALS con pesos de confianza o BPR) y modelos de \textit{learning to rank} entrenados con clics, abandonos y minutos vistos; (2) incorporar metadatos ricos (\texttt{tags.csv}, sinopsis, elenco, año) en un recomendador híbrido basado en contenido para atender el 88\,\% de arranque en frío; (3) capturar contexto real de sesión (hora local, dispositivo, duración disponible y progreso de reproducción) para habilitar \textit{Seguir viendo} y personalización por dispositivo; y (4) desplegar el modelo ganador bajo el diseño de prueba A/B de la sección~D.2 con métricas de guarda de diversidad y rotación de catálogo.
+
+% ===========================================================================
+% REFERENCIAS (FORMATO APA 7)
+% ===========================================================================
+\printbibliography[heading=bibintoc,title={Referencias}]
+
+% ===========================================================================
+% ANEXOS (FUERA DEL LÍMITE DE 12 PÁGINAS)
+% ===========================================================================
+\clearpage
+\appendix
+\section*{Anexo A. Declaración de uso responsable de herramientas de IA}
+\addcontentsline{toc}{section}{Anexo A. Declaración de uso responsable de herramientas de IA}
+
+En cumplimiento de las normas académicas del curso, el equipo declara de forma transparente el uso de herramientas de inteligencia artificial como apoyo durante la implementación, verificación y estructuración del proyecto. Todos los resultados numéricos fueron ejecutados y comprobados directamente en código sobre MovieLens 32M y cada integrante domina y puede defender íntegramente el trabajo entregado.
+
+\begin{table}[H]
+    \centering
+    \caption{Registro de apoyo con agentes de IA por integrante y módulo.}
+    \scriptsize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{2.0cm} l >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+        \toprule
+        \textbf{ID} & \textbf{Herramienta} & \textbf{Fecha} & \textbf{Archivos / Parte} & \textbf{Qué se hizo con IA} & \textbf{Cómo se verificó o modificó} \\
+        \midrule
+        I3 & OpenCode & 2026-12-12 & \path{src/data.py}, \path{01_eda.ipynb}, Parte B & Pipeline de descarga desde HF, filtrado, variables temporales, partición cronológica, EDA y borrador de figuras/texto. & Ejecución completa en local y Colab (Python 3.13/pandas 2.2), aserciones de esquema/tipos, contraste con \path{tab01_*.csv} y revisión conceptual de A4 y A6. \\
+        \midrule
+        I1 & Claude Code & 2026-12-12 & \path{src/models.py}, \path{02_experimentos.ipynb}, Parte C & Implementación de los 5 modelos dispersos, grilla de hiperparámetros en \texttt{val}, \path{fig05} y borrador de Parte C. & Pruebas de contrato (columnas, cero vistos, cero duplicados, \textit{fallback}), verificación manual de Item-KNN y ejecución reproducible doble con resultados idénticos. \\
+        \midrule
+        I2 & Antigravity (Gemini) & 2026-12-13 & \path{src/metrics.py}, \path{src/homepage.py}, \path{03_caso_netflix.ipynb}, Partes D--F, \path{g2_informe.tex} & Métricas offline (global y caliente, EE y cobertura), página de inicio sin duplicados/fuga temporal, optimización de RAM en Colab, consolidación LaTeX. & Pruebas unitarias manuales (\path{run_metrics_self_test}), paridad ($10^{-12}$) con fórmula de I1, ejecución íntegra en Colab (\texttt{7\,642} usuarios), aserciones de cero duplicados/vistos y compilación verificada del PDF. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section*{Anexo B. Reproducibilidad y trazabilidad de artefactos}
+\addcontentsline{toc}{section}{Anexo B. Reproducibilidad y trazabilidad de artefactos}
+
+El repositorio \url{https://github.com/ablx-ric/netflix-recommender} contiene el código modular y los notebooks reproducibles con semilla fija (\texttt{RANDOM\_SEED = 42}). Las URLs del espejo público de MovieLens 32M en Hugging Face están fijadas en \path{data/cruda/ml-32m/hf-data-url.json}; ningún archivo pesado (\texttt{.csv}/\texttt{.parquet}) se rastrea en Git.
+
+\begin{table}[H]
+    \centering
+    \caption{Mapa de módulos, notebooks y salidas verificadas del proyecto.}
+    \scriptsize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}X@{}}
+        \toprule
+        \textbf{Frente} & \textbf{Código y notebook} & \textbf{Artefactos exportados en \texttt{outputs/}} \\
+        \midrule
+        Datos y EDA (I3) & \path{src/data.py}, \path{notebooks/01_eda.ipynb} & \path{fig01}--\path{fig04} (300\,dpi) y \path{tab01_*.csv} (calidad, cola larga, géneros, patrones temporales, filtrado y resumen de splits). \\
+        Modelado (I1) & \path{src/models.py}, \path{notebooks/02_experimentos.ipynb} & \path{fig05_tuning_modelos.png}, \path{tab02_tuning_hiperparametros.csv}, \path{tab02_resumen_mejores.csv} y \path{best_params.json}. \\
+        Evaluación e inicio (I2) & \path{src/metrics.py}, \path{src/homepage.py}, \path{notebooks/03_caso_netflix.ipynb} & \path{fig06_comparacion_metricas.png}, \path{tab03_comparacion_modelos.csv} y \path{tab04_homepage_alto.csv} / \path{moderado.csv} / \path{bajo.csv}. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\end{document}
