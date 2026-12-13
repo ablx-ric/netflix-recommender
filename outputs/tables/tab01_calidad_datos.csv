@@ -1,0 +1,15 @@
+bloque,métrica,valor
+ratings.csv,filas,"32,000,204"
+ratings.csv,usuarios únicos,"200,948"
+ratings.csv,películas con al menos una calificación,"84,432"
+movies.csv,películas en el catálogo,"87,585"
+ratings.csv,valores nulos en todas las columnas,0
+ratings.csv,"pares (usuario, película) duplicados",0
+ratings.csv,fecha mínima,1995-01-09T11:46:44
+ratings.csv,fecha máxima,2023-10-13T02:29:07
+ratings.csv,escala de calificación,"0,5 a 5,0 en pasos de 0,5"
+ratings.csv,valores distintos de rating,10
+filtrado,filas conservadas,"31,722,609 (99,13 %)"
+filtrado,usuarios conservados,"200,763"
+filtrado,películas conservadas,"23,350"
+filtrado,rating medio (float32),"3,545"
