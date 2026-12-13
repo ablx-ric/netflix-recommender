@@ -1,0 +1,107 @@
+dataset_ajuste,dataset_evaluacion,etapa,modelo,parametro,valor,precision@10,recall@10,ndcg@10,ndcg@10_ee,cobertura_catalogo,n_eval_users,rmse_val,mae_val,rmse_caliente,mae_caliente,seg_ajuste,seg_recomendar
+train_sub,val,C1_popularidad,Popularidad (conteo),variante,conteo,0.081872,0.025845,0.09581,0.002125,0.016039,5781,,,,,2.255822,0.562116
+train_sub,val,C1_popularidad,Popularidad (bayes_m100),variante,bayes_m100,0.061875,0.021561,0.077573,0.001964,0.007991,5781,,,,,2.273424,0.479217
+train_sub,val,C1_popularidad,Popularidad (reciente_30d),variante,30 días,0.157793,0.06126,0.17488,0.002751,0.010637,5781,,,,,2.232442,0.514708
+train_sub,val,C1_popularidad,Popularidad (reciente_90d),variante,90 días,0.144715,0.054736,0.161451,0.002692,0.011368,5781,,,,,2.294802,0.517145
+train_sub,val,C1_popularidad,Popularidad (reciente_180d),variante,180 días,0.143608,0.054158,0.160952,0.002682,0.011537,5781,,,,,2.2877,0.531534
+train_sub,val,C1_popularidad,Popularidad (reciente_365d),variante,365 días,0.139457,0.052463,0.15772,0.002685,0.012043,5781,,,,,2.295731,0.53844
+train_sub,val,C1_popularidad,Popularidad (reciente_730d),variante,730 días,0.136482,0.050383,0.153296,0.002678,0.012381,5781,,,,,2.327028,0.533868
+train_sub,val,C2_item_knn,"Item-KNN (k=10, λ=0)",k | shrinkage,10 | 0,0.13508,0.045696,0.152462,0.002622,0.21712,5781,1.01035,0.766889,0.903169,0.665844,12.921485,0.738363
+train_sub,val,C2_item_knn,"Item-KNN (k=20, λ=0)",k | shrinkage,20 | 0,0.143124,0.048343,0.161483,0.002733,0.185998,5781,1.01013,0.766508,0.900879,0.662302,12.921485,0.838527
+train_sub,val,C2_item_knn,"Item-KNN (k=50, λ=0)",k | shrinkage,50 | 0,0.145805,0.049249,0.164428,0.002782,0.158028,5781,1.009519,0.765791,0.894495,0.65564,12.921485,0.956199
+train_sub,val,C2_item_knn,"Item-KNN (k=100, λ=0)",k | shrinkage,100 | 0,0.14648,0.048926,0.164577,0.002804,0.147729,5781,1.008831,0.765105,0.887252,0.649268,12.921485,1.185652
+train_sub,val,C2_item_knn,"Item-KNN (k=200, λ=0)",k | shrinkage,200 | 0,0.144197,0.048639,0.162499,0.00279,0.136249,5781,1.008004,0.76432,0.878482,0.641977,12.921485,1.715632
+train_sub,val,C2_item_knn,"Item-KNN (k=10, λ=25)",k | shrinkage,10 | 25,0.142173,0.048108,0.160096,0.002671,0.131634,5781,1.011374,0.767612,0.913756,0.672555,22.465517,0.825668
+train_sub,val,C2_item_knn,"Item-KNN (k=20, λ=25)",k | shrinkage,20 | 25,0.147881,0.050183,0.166718,0.002768,0.124205,5781,1.010503,0.766625,0.904752,0.663388,22.465517,0.999671
+train_sub,val,C2_item_knn,"Item-KNN (k=50, λ=25)",k | shrinkage,50 | 25,0.150631,0.051222,0.169895,0.002819,0.115426,5781,1.008705,0.764891,0.885917,0.647283,22.465517,1.53186
+train_sub,val,C2_item_knn,"Item-KNN (k=100, λ=25)",k | shrinkage,100 | 25,0.151704,0.051066,0.170329,0.002832,0.109348,5781,1.007365,0.763714,0.871643,0.636347,22.465517,2.056972
+train_sub,val,C2_item_knn,"Item-KNN (k=200, λ=25)",k | shrinkage,200 | 25,0.150285,0.050937,0.169072,0.002833,0.104283,5781,1.006444,0.762896,0.8617,0.628749,22.465517,3.002123
+train_sub,val,C2_item_knn,"Item-KNN (k=10, λ=100)",k | shrinkage,10 | 100,0.142276,0.047922,0.160308,0.002678,0.111543,5781,1.01135,0.767571,0.913507,0.672173,22.322434,0.902232
+train_sub,val,C2_item_knn,"Item-KNN (k=20, λ=100)",k | shrinkage,20 | 100,0.147985,0.050403,0.167152,0.002772,0.107941,5781,1.010254,0.766386,0.902168,0.661169,22.322434,1.130337
+train_sub,val,C2_item_knn,"Item-KNN (k=50, λ=100)",k | shrinkage,50 | 100,0.150631,0.050751,0.169767,0.002823,0.102482,5781,1.008222,0.764486,0.8808,0.643514,22.322434,1.679784
+train_sub,val,C2_item_knn,"Item-KNN (k=100, λ=100)",k | shrinkage,100 | 100,0.151704,0.050937,0.170554,0.002832,0.096235,5781,1.006957,0.763336,0.86725,0.632832,22.322434,2.432454
+train_sub,val,C2_item_knn,"Item-KNN (k=200, λ=100)",k | shrinkage,200 | 100,0.151081,0.05109,0.169931,0.00284,0.092239,5781,1.006139,0.762654,0.858385,0.626501,22.322434,3.505211
+train_sub,val,C3_factorizacion,Línea base de sesgos (f=0),factores,0,0.046082,0.016244,0.059593,0.001648,0.005346,5781,1.008317,0.765769,0.881806,0.65544,28.610096,0.737611
+train_sub,val,C3_factorizacion,Factorización SVD (f=5),factores,5,0.063397,0.021586,0.080705,0.002012,0.015589,5781,1.00778,0.765238,0.876087,0.650508,28.610096,1.092491
+train_sub,val,C3_factorizacion,Factorización SVD (f=10),factores,10,0.066667,0.023382,0.085647,0.002053,0.018347,5781,1.007594,0.765052,0.8741,0.648775,28.610096,1.092924
+train_sub,val,C3_factorizacion,Factorización SVD (f=20),factores,20,0.068967,0.025138,0.088462,0.002084,0.020654,5781,1.007455,0.76491,0.872604,0.647457,28.610096,1.118358
+train_sub,val,C3_factorizacion,Factorización SVD (f=50),factores,50,0.070697,0.025436,0.090278,0.002097,0.023749,5781,1.007313,0.764772,0.871083,0.646179,28.610096,1.118449
+train_sub,val,C3_factorizacion,Factorización SVD (f=100),factores,100,0.0717,0.025935,0.091384,0.002089,0.02752,5781,1.007225,0.764675,0.870132,0.645274,28.610096,1.124912
+train_sub,val,C3_factorizacion,Factorización SVD (f=200),factores,200,0.066995,0.023233,0.084892,0.001978,0.030277,5781,1.007226,0.764677,0.870144,0.645296,28.610096,1.154159
+train_sub,val,C4_hibrido,"Híbrido (w_knn=0.00, w_mf=1.00)",w_knn,0.0,0.0717,0.025935,0.091384,0.002089,0.02752,5781,,,,,,4.675313
+train_sub,val,C4_hibrido,"Híbrido (w_knn=0.10, w_mf=0.90)",w_knn,0.1,0.099256,0.036342,0.12171,0.0024,0.031403,5781,,,,,,6.369529
+train_sub,val,C4_hibrido,"Híbrido (w_knn=0.20, w_mf=0.80)",w_knn,0.2,0.130272,0.048109,0.152162,0.002653,0.039732,5781,,,,,,6.336903
+train_sub,val,C4_hibrido,"Híbrido (w_knn=0.30, w_mf=0.70)",w_knn,0.3,0.148089,0.054366,0.170505,0.00282,0.051663,5781,,,,,,6.401448
+train_sub,val,C4_hibrido,"Híbrido (w_knn=0.40, w_mf=0.60)",w_knn,0.4,0.158104,0.058001,0.18046,0.002888,0.065113,5781,,,,,,6.386444
+train_sub,val,C4_hibrido,"Híbrido (w_knn=0.50, w_mf=0.50)",w_knn,0.5,0.161512,0.058323,0.182687,0.002906,0.075356,5781,,,,,,6.341044
+train_sub,val,C4_hibrido,"Híbrido (w_knn=0.60, w_mf=0.40)",w_knn,0.6,0.160647,0.057112,0.18101,0.002906,0.082278,5781,,,,,,6.440105
+train_sub,val,C4_hibrido,"Híbrido (w_knn=0.70, w_mf=0.30)",w_knn,0.7,0.159488,0.055871,0.179364,0.002901,0.087399,5781,,,,,,6.344036
+train_sub,val,C4_hibrido,"Híbrido (w_knn=0.80, w_mf=0.20)",w_knn,0.8,0.157689,0.054106,0.17692,0.002887,0.090607,5781,,,,,,6.383402
+train_sub,val,C4_hibrido,"Híbrido (w_knn=0.90, w_mf=0.10)",w_knn,0.9,0.154696,0.052829,0.173723,0.002851,0.092971,5781,,,,,,6.293225
+train_sub,val,C4_hibrido,"Híbrido (w_knn=1.00, w_mf=0.00)",w_knn,1.0,0.151704,0.050937,0.170554,0.002832,0.096235,5781,,,,,,4.798884
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.00, β=0.00, γ=1.00)",alpha | beta | gamma,0.0 | 0.0 | 1.0,0.063657,0.017738,0.07072,0.001698,0.06849,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.00, β=0.10, γ=0.90)",alpha | beta | gamma,0.0 | 0.1 | 0.9,0.069244,0.019595,0.078778,0.001796,0.059317,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.00, β=0.20, γ=0.80)",alpha | beta | gamma,0.0 | 0.2 | 0.8,0.072046,0.021035,0.081423,0.001826,0.055096,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.00, β=0.30, γ=0.70)",alpha | beta | gamma,0.0 | 0.3 | 0.7,0.077288,0.023377,0.085981,0.001869,0.049693,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.00, β=0.40, γ=0.60)",alpha | beta | gamma,0.0 | 0.4 | 0.6,0.088808,0.028811,0.096187,0.001957,0.042827,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.00, β=0.50, γ=0.50)",alpha | beta | gamma,0.0 | 0.5 | 0.5,0.108943,0.038132,0.115212,0.002134,0.03613,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.00, β=0.60, γ=0.40)",alpha | beta | gamma,0.0 | 0.6 | 0.4,0.130358,0.047307,0.137538,0.002344,0.02994,5781,,,,,,1e-06
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.00, β=0.70, γ=0.30)",alpha | beta | gamma,0.0 | 0.7 | 0.3,0.142743,0.05325,0.154648,0.002525,0.025888,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.00, β=0.80, γ=0.20)",alpha | beta | gamma,0.0 | 0.8 | 0.2,0.151237,0.057034,0.168121,0.002687,0.024425,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.00, β=0.90, γ=0.10)",alpha | beta | gamma,0.0 | 0.9 | 0.1,0.153866,0.05786,0.172273,0.002751,0.024031,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.00, β=1.00, γ=0.00)",alpha | beta | gamma,0.0 | 1.0 | 0.0,0.153451,0.057843,0.172073,0.002753,0.024031,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.10, β=0.00, γ=0.90)",alpha | beta | gamma,0.1 | 0.0 | 0.9,0.067687,0.019634,0.074922,0.001758,0.064607,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.10, β=0.10, γ=0.80)",alpha | beta | gamma,0.1 | 0.1 | 0.8,0.073292,0.022058,0.082358,0.001842,0.05836,5781,,,,,,1e-06
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.10, β=0.20, γ=0.70)",alpha | beta | gamma,0.1 | 0.2 | 0.7,0.077582,0.024114,0.086821,0.001884,0.054027,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.10, β=0.30, γ=0.60)",alpha | beta | gamma,0.1 | 0.3 | 0.6,0.088618,0.028842,0.097148,0.001988,0.047161,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.10, β=0.40, γ=0.50)",alpha | beta | gamma,0.1 | 0.4 | 0.5,0.109877,0.038644,0.117914,0.00219,0.040407,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.10, β=0.50, γ=0.40)",alpha | beta | gamma,0.1 | 0.5 | 0.4,0.131898,0.047679,0.141779,0.002407,0.033936,5781,,,,,,1e-06
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.10, β=0.60, γ=0.30)",alpha | beta | gamma,0.1 | 0.6 | 0.3,0.149421,0.055354,0.163806,0.002622,0.02842,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.10, β=0.70, γ=0.20)",alpha | beta | gamma,0.1 | 0.7 | 0.2,0.159799,0.059696,0.177752,0.002771,0.025381,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.10, β=0.80, γ=0.10)",alpha | beta | gamma,0.1 | 0.8 | 0.1,0.162671,0.061771,0.182327,0.002826,0.023806,5781,,,,,,1e-06
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.10, β=0.90, γ=0.00)",alpha | beta | gamma,0.1 | 0.9 | 0.0,0.16127,0.061088,0.18102,0.002843,0.023524,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.20, β=0.00, γ=0.80)",alpha | beta | gamma,0.2 | 0.0 | 0.8,0.071891,0.02162,0.078932,0.001804,0.064888,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.20, β=0.10, γ=0.70)",alpha | beta | gamma,0.2 | 0.1 | 0.7,0.078429,0.024484,0.087211,0.001902,0.058698,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.20, β=0.20, γ=0.60)",alpha | beta | gamma,0.2 | 0.2 | 0.6,0.090209,0.029549,0.09936,0.002026,0.053126,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.20, β=0.30, γ=0.50)",alpha | beta | gamma,0.2 | 0.3 | 0.5,0.112143,0.038638,0.122805,0.002254,0.047386,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.20, β=0.40, γ=0.40)",alpha | beta | gamma,0.2 | 0.4 | 0.4,0.135461,0.048978,0.149186,0.002504,0.042096,5781,,,,,,1e-06
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.20, β=0.50, γ=0.30)",alpha | beta | gamma,0.2 | 0.5 | 0.3,0.154299,0.055663,0.1713,0.002717,0.036581,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.20, β=0.60, γ=0.20)",alpha | beta | gamma,0.2 | 0.6 | 0.2,0.164522,0.060894,0.184674,0.002846,0.030671,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.20, β=0.70, γ=0.10)",alpha | beta | gamma,0.2 | 0.7 | 0.1,0.168777,0.06283,0.18987,0.002902,0.027632,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.20, β=0.80, γ=0.00)",alpha | beta | gamma,0.2 | 0.8 | 0.0,0.167324,0.062919,0.188924,0.002908,0.026225,5781,,,,,,1e-06
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.30, β=0.00, γ=0.70)",alpha | beta | gamma,0.3 | 0.0 | 0.7,0.07919,0.025028,0.087149,0.001903,0.064888,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.30, β=0.10, γ=0.60)",alpha | beta | gamma,0.3 | 0.1 | 0.6,0.093565,0.031538,0.104216,0.002088,0.059092,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.30, β=0.20, γ=0.50)",alpha | beta | gamma,0.3 | 0.2 | 0.5,0.114617,0.040202,0.12854,0.002333,0.056165,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.30, β=0.30, γ=0.40)",alpha | beta | gamma,0.3 | 0.3 | 0.4,0.139145,0.049848,0.155763,0.002597,0.051944,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.30, β=0.40, γ=0.30)",alpha | beta | gamma,0.3 | 0.4 | 0.3,0.156547,0.056539,0.176195,0.002775,0.047498,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.30, β=0.50, γ=0.20)",alpha | beta | gamma,0.3 | 0.5 | 0.2,0.166096,0.060825,0.187297,0.002884,0.042321,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.30, β=0.60, γ=0.10)",alpha | beta | gamma,0.3 | 0.6 | 0.1,0.170663,0.06272,0.19189,0.002932,0.036412,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.30, β=0.70, γ=0.00)",alpha | beta | gamma,0.3 | 0.7 | 0.0,0.170957,0.063549,0.192494,0.002946,0.032697,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.40, β=0.00, γ=0.60)",alpha | beta | gamma,0.4 | 0.0 | 0.6,0.096316,0.032466,0.108911,0.002152,0.066858,5781,,,,,,1e-06
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.40, β=0.10, γ=0.50)",alpha | beta | gamma,0.4 | 0.1 | 0.5,0.119166,0.041244,0.135252,0.002405,0.064945,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.40, β=0.20, γ=0.40)",alpha | beta | gamma,0.4 | 0.2 | 0.4,0.141567,0.05027,0.160237,0.002647,0.061118,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.40, β=0.30, γ=0.30)",alpha | beta | gamma,0.4 | 0.3 | 0.3,0.157291,0.056991,0.177197,0.002797,0.057066,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.40, β=0.40, γ=0.20)",alpha | beta | gamma,0.4 | 0.4 | 0.2,0.166269,0.060474,0.18702,0.002893,0.052507,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.40, β=0.50, γ=0.10)",alpha | beta | gamma,0.4 | 0.5 | 0.1,0.17004,0.062236,0.191361,0.002941,0.046317,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.40, β=0.60, γ=0.00)",alpha | beta | gamma,0.4 | 0.6 | 0.0,0.170887,0.062898,0.192623,0.002954,0.040689,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.50, β=0.00, γ=0.50)",alpha | beta | gamma,0.5 | 0.0 | 0.5,0.122159,0.042945,0.140035,0.002454,0.07136,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.50, β=0.10, γ=0.40)",alpha | beta | gamma,0.5 | 0.1 | 0.4,0.142605,0.05035,0.162158,0.00267,0.069334,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.50, β=0.20, γ=0.30)",alpha | beta | gamma,0.5 | 0.2 | 0.3,0.156565,0.056403,0.176748,0.002822,0.065451,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.50, β=0.30, γ=0.20)",alpha | beta | gamma,0.5 | 0.3 | 0.2,0.164798,0.06036,0.185347,0.002897,0.06078,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.50, β=0.40, γ=0.10)",alpha | beta | gamma,0.5 | 0.4 | 0.1,0.168051,0.06117,0.189132,0.002934,0.056053,5781,,,,,,1e-06
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.50, β=0.50, γ=0.00)",alpha | beta | gamma,0.5 | 0.5 | 0.0,0.170265,0.0622,0.19135,0.002956,0.049806,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.60, β=0.00, γ=0.40)",alpha | beta | gamma,0.6 | 0.0 | 0.4,0.141827,0.050535,0.162314,0.002688,0.074849,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.60, β=0.10, γ=0.30)",alpha | beta | gamma,0.6 | 0.1 | 0.3,0.155838,0.056277,0.17611,0.00283,0.071417,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.60, β=0.20, γ=0.20)",alpha | beta | gamma,0.6 | 0.2 | 0.2,0.163138,0.059065,0.183453,0.002895,0.067646,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.60, β=0.30, γ=0.10)",alpha | beta | gamma,0.6 | 0.3 | 0.1,0.166494,0.060377,0.187551,0.002938,0.062975,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.60, β=0.40, γ=0.00)",alpha | beta | gamma,0.6 | 0.4 | 0.0,0.167843,0.060502,0.189053,0.002945,0.057685,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.70, β=0.00, γ=0.30)",alpha | beta | gamma,0.7 | 0.0 | 0.3,0.154368,0.055571,0.174819,0.002815,0.07665,5781,,,,,,1e-06
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.70, β=0.10, γ=0.20)",alpha | beta | gamma,0.7 | 0.1 | 0.2,0.161789,0.058672,0.18203,0.002893,0.072317,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.70, β=0.20, γ=0.10)",alpha | beta | gamma,0.7 | 0.2 | 0.1,0.164608,0.059544,0.185613,0.002931,0.068434,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.70, β=0.30, γ=0.00)",alpha | beta | gamma,0.7 | 0.3 | 0.0,0.166528,0.060169,0.187866,0.002949,0.063594,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.80, β=0.00, γ=0.20)",alpha | beta | gamma,0.8 | 0.0 | 0.2,0.15954,0.057349,0.179962,0.002876,0.075694,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.80, β=0.10, γ=0.10)",alpha | beta | gamma,0.8 | 0.1 | 0.1,0.163138,0.058847,0.183986,0.002916,0.072598,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.80, β=0.20, γ=-0.00)",alpha | beta | gamma,0.8 | 0.2 | -0.0,0.164764,0.059208,0.185842,0.002936,0.068265,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.90, β=0.00, γ=0.10)",alpha | beta | gamma,0.9 | 0.0 | 0.1,0.161304,0.058079,0.182242,0.002901,0.075975,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=0.90, β=0.10, γ=-0.00)",alpha | beta | gamma,0.9 | 0.1 | -0.0,0.162827,0.058669,0.183814,0.002915,0.072542,5781,,,,,,0.0
+train_sub,val,C5_reranking,"Re-ranking contextual (α=1.00, β=0.00, γ=0.00)",alpha | beta | gamma,1.0 | 0.0 | 0.0,0.161512,0.058323,0.182687,0.002906,0.075356,5781,,,,,,0.0
