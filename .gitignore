@@ -14,3 +14,8 @@ data/cruda/ml-32m/links.csv
 data/cruda/ml-32m/movies.csv
 data/cruda/ml-32m/ratings.csv
 data/cruda/ml-32m/tags.csv
+
+# Reportes: builds y otros archivos generados
+report/informe_final/build/*
+report/informe_final/g2_informe.synctex.gz
+
