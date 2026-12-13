@@ -1,0 +1,6 @@
+etapa,modelo,valor,precision@10,recall@10,ndcg@10,ndcg@10_ee,cobertura_catalogo,rmse_val,mae_val,rmse_caliente,mae_caliente,n_eval_users
+C1_popularidad,Popularidad (reciente_30d),30 días,0.157793,0.06126,0.17488,0.002751,0.010637,,,,,5781
+C2_item_knn,"Item-KNN (k=100, λ=100)",100 | 100,0.151704,0.050937,0.170554,0.002832,0.096235,1.006957,0.763336,0.86725,0.632832,5781
+C3_factorizacion,Factorización SVD (f=100),100,0.0717,0.025935,0.091384,0.002089,0.02752,1.007225,0.764675,0.870132,0.645274,5781
+C4_hibrido,"Híbrido (w_knn=0.50, w_mf=0.50)",0.5,0.161512,0.058323,0.182687,0.002906,0.075356,,,,,5781
+C5_reranking,"Re-ranking contextual (α=0.40, β=0.60, γ=0.00)",0.4 | 0.6 | 0.0,0.170887,0.062898,0.192623,0.002954,0.040689,,,,,5781
